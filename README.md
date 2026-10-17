@@ -1,6 +1,23 @@
 # Stress Tester
 
-A simple bash script for stress testing API endpoints.
+A small Bash script that fires a saved `curl` request many times in parallel
+and reports how an HTTP API responds: status-code distribution, throughput, and
+the request number where rate limiting (HTTP 429) starts.
+
+It's meant for quickly checking an API gateway's rate-limit tier or verifying
+that a quota change took effect, without installing a load-testing tool. It is
+not a benchmarking framework: there are no latency percentiles, ramp-up
+profiles, or distributed workers.
+
+- **Input:** a `.curl` file holding one `curl` command (copied from your
+  browser's dev tools, Postman, etc.)
+- **Output:** a summary in the terminal, plus every response body and header
+  set saved to `stress-test-results-<timestamp>/`
+- **Dependencies:** `bash`, `curl`, `xargs`, `bc`. Nothing to install.
+
+> **Only test endpoints you own or have permission to load-test.** Your
+> `.curl` files usually contain API keys or tokens. Both `*.curl` and the
+> results directories are gitignored, so keep it that way.
 
 ## Usage
 
@@ -84,3 +101,7 @@ Rate Limit Analysis
 - **Start small:** Test with 20 requests first to verify everything works
 - **Check the endpoint:** Make sure a single request works before load testing
 - **Rate limits:** The script identifies when 429 responses start appearing
+
+## License
+
+[MIT](LICENSE)
